@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELVIRAAA<3</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family: Georgia, serif;
+  color:white;
+  cursor:pointer;
+  background:
+    radial-gradient(circle at 75% 30%, #00eaff55, transparent 35%),
+    radial-gradient(circle at 20% 40%, #8a00ff70, transparent 42%),
+    linear-gradient(135deg, #090014, #1b073b, #003d55);
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 20%, #ffffff10 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, #ffffff08 1px, transparent 1px);
+  background-size:180px 180px;
+  pointer-events:none;
+  opacity:.45;
+}
+
+.container{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+  position:relative;
+  z-index:2;
+}
+
+.card{animation:fadeIn .8s ease}
+
+.top-heart{
+  font-size:45px;
+  color:#f7a1ff;
+  text-shadow:0 0 18px #ff7cff;
+  margin-bottom:25px;
+}
+
+.message{
+  font-size:clamp(2.2rem,7vw,4.5rem);
+  max-width:900px;
+  line-height:1.25;
+  text-shadow:0 0 15px #ffffff88;
+}
+
+.hint{
+  position:fixed;
+  bottom:55px;
+  width:100%;
+  text-align:center;
+  font-size:15px;
+  opacity:.75;
+  z-index:3;
+}
+
+.dots{
+  position:fixed;
+  bottom:25px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  z-index:3;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#ffffff50;
+}
+
+.dot.active{
+  background:#ff9cff;
+  box-shadow:0 0 10px #ff9cff;
+}
+
+.float-heart{
+  position:fixed;
+  pointer-events:none;
+  color:#ff8cff;
+  font-size:18px;
+  animation:rise 1s ease-out forwards;
+  text-shadow:0 0 9px #ff8cff;
+  z-index:5;
+}
+
+.bg-heart{
+  position:fixed;
+  color:#ff8cff;
+  opacity:.6;
+  animation:floatUp linear infinite;
+  z-index:1;
+}
+
+.final-heart{
+  font-size:clamp(8rem,30vw,18rem);
+  color:#ff66ff;
+  text-shadow:
+    0 0 25px #ff66ff,
+    0 0 45px #00eaff,
+    0 0 80px #ff00ff;
+  animation:pulse 1.4s infinite ease-in-out;
+}
+
+.final-text{
+  font-size:clamp(1.8rem,5vw,3.5rem);
+  margin-top:20px;
+  text-shadow:0 0 18px #ffffff;
+}
+
+.final-love{
+  font-size:clamp(2.6rem,8vw,5.5rem);
+  line-height:1.2;
+  text-shadow:0 0 22px #ffb7ff, 0 0 40px #00eaff;
+}
+
+.small-love{
+  margin-top:25px;
+  font-size:22px;
+  opacity:.85;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(25px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes rise{
+  from{opacity:1;transform:translateY(0) scale(1)}
+  to{opacity:0;transform:translateY(-70px) scale(1.8)}
+}
+
+@keyframes floatUp{
+  from{transform:translateY(110vh) rotate(0deg)}
+  to{transform:translateY(-15vh) rotate(360deg)}
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" onclick="nextPage()">
+  <div class="card" id="card"></div>
+</div>
+
+<div class="hint" id="hint">Click anywhere to continue</div>
+<div class="dots" id="dots"></div>
+
+<script>
+const messages = [
+  "If you opened this...",
+  "There are a few things i want you to know.",
+  "I smile when i hear your voice.",
+  "Talking to you makes my day better!!!",
+  "Sen çok güzelsin!!!",
+  "And you r genuinely special for me.",
+  "I love you Elvira <3"
+];
+
+let page = 0;
+const card = document.getElementById("card");
+const dots = document.getElementById("dots");
+const hint = document.getElementById("hint");
+
+function render(){
+  card.classList.remove("card");
+  void card.offsetWidth;
+  card.classList.add("card");
+
+  if(page === messages.length - 2){
+    card.innerHTML = `
+      <div class="final-heart">♡</div>
+      <div class="final-text">${messages[page]}</div>
+      <div style="margin-top:20px;font-size:14px;opacity:.7;letter-spacing:2px;">
+        click once more ♡
+      </div>
+    `;
+  } else if(page === messages.length - 1){
+    card.innerHTML = `
+      <div class="final-love">${messages[page]}</div>
+      <div class="small-love">♡</div>
+    `;
+    hint.style.display = "none";
+  } else {
+    card.innerHTML = `
+      <div class="top-heart">♡</div>
+      <div class="message">${messages[page]}</div>
+    `;
+    hint.style.display = "block";
+  }
+
+  dots.innerHTML = "";
+  messages.forEach((_, i) => {
+    const dot = document.createElement("div");
+    dot.className = "dot" + (i === page ? " active" : "");
+    dots.appendChild(dot);
+  });
+}
+
+function nextPage(){
+  if(page < messages.length - 1){
+    page++;
+    render();
+  }
+}
+
+document.addEventListener("mousemove", function(e){
+  const heart = document.createElement("div");
+  heart.className = "float-heart";
+  heart.innerHTML = "♡";
+  heart.style.left = e.clientX + "px";
+  heart.style.top = e.clientY + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 1000);
+});
+
+function createBgHeart(){
+  const heart = document.createElement("div");
+  heart.className = "bg-heart";
+  heart.innerHTML = "♡";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = 15 + Math.random() * 35 + "px";
+  heart.style.animationDuration = 5 + Math.random() * 8 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 13000);
+}
+
+setInterval(createBgHeart, 500);
+render();
+</script>
+
+</body>
+</html>
